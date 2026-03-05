@@ -117,12 +117,14 @@ class StatsCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              const Text(
-                'vs mes anterior',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.gray500,
-                ),
+              const Flexible(
+                child: Text(
+                  'vs mes anterior',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.gray500,
+                  ),
+                  overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
