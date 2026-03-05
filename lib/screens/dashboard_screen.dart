@@ -120,14 +120,15 @@ class DashboardScreen extends StatelessWidget {
                 _SectionLabel(label: 'Métricas clave'),
                 const SizedBox(height: 12),
                 LayoutBuilder(builder: (ctx, c) {
-                  final cols = c.maxWidth > 600 ? 4 : 2;
+                  final cols = c.maxWidth > 900 ? 4 : (c.maxWidth > 520 ? 2 : 1);
+                  final ratio = cols == 1 ? 2.0 : (cols == 2 ? 1.25 : 1.15);
                   return GridView.count(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     crossAxisCount: cols,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 1.1,
+                    childAspectRatio: ratio,
                     children: const [
                       StatsCard(
                         title: 'Ventas',
@@ -216,14 +217,15 @@ class DashboardScreen extends StatelessWidget {
                 _SectionLabel(label: 'Resumen rápido'),
                 const SizedBox(height: 12),
                 LayoutBuilder(builder: (ctx, c) {
-                  final cols = c.maxWidth > 600 ? 4 : 2;
+                  final cols = c.maxWidth > 900 ? 4 : (c.maxWidth > 520 ? 2 : 1);
+                  final ratio = cols == 1 ? 2.35 : 1.80;
                   return GridView.count(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     crossAxisCount: cols,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 2.0,
+                    childAspectRatio: ratio,
                     children: const [
                       StatBadge(
                         label: 'Sesiones',

@@ -57,7 +57,7 @@ class UserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
@@ -65,7 +65,7 @@ class UserCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
-            blurRadius: 8,
+            blurRadius: 6,
             offset: const Offset(0, 2),
           ),
         ],
@@ -76,14 +76,14 @@ class UserCard extends StatelessWidget {
           Stack(
             children: [
               CircleAvatar(
-                radius: variant == UserCardVariant.compact ? 24 : 32,
+                radius: variant == UserCardVariant.compact ? 22 : 28,
                 backgroundColor: avatarColor,
                 child: Text(
                   initials,
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
-                    fontSize: variant == UserCardVariant.compact ? 14 : 16,
+                    fontSize: variant == UserCardVariant.compact ? 13 : 15,
                   ),
                 ),
               ),
@@ -102,23 +102,27 @@ class UserCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Text(
             name,
             style: const TextStyle(
-              fontSize: 15,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.gray900,
             ),
             textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 2),
           Text(
             role,
-            style: const TextStyle(fontSize: 13, color: AppColors.gray500),
+            style: const TextStyle(fontSize: 12, color: AppColors.gray500),
             textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(
@@ -135,9 +139,9 @@ class UserCard extends StatelessWidget {
             ),
           ),
           if (email != null || location != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             const Divider(color: AppColors.gray100),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             if (email != null)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -160,18 +164,21 @@ class UserCard extends StatelessWidget {
                 children: [
                   const Icon(Icons.location_on_outlined, size: 13, color: AppColors.gray400),
                   const SizedBox(width: 4),
-                  Text(
-                    location!,
-                    style: const TextStyle(fontSize: 12, color: AppColors.gray500),
+                  Flexible(
+                    child: Text(
+                      location!,
+                      style: const TextStyle(fontSize: 12, color: AppColors.gray500),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
               ),
             ],
           ],
           if (followers != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             const Divider(color: AppColors.gray100),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -181,7 +188,7 @@ class UserCard extends StatelessWidget {
               ],
             ),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
@@ -193,9 +200,9 @@ class UserCard extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 7),
                   ),
-                  child: const Text('Mensaje', style: TextStyle(fontSize: 13)),
+                  child: const Text('Mensaje', style: TextStyle(fontSize: 12)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -209,9 +216,9 @@ class UserCard extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 7),
                   ),
-                  child: const Text('Seguir', style: TextStyle(fontSize: 13)),
+                  child: const Text('Seguir', style: TextStyle(fontSize: 12)),
                 ),
               ),
             ],
@@ -227,7 +234,7 @@ class UserCard extends StatelessWidget {
         Text(
           value > 999 ? '${(value / 1000).toStringAsFixed(1)}k' : value.toString(),
           style: const TextStyle(
-            fontSize: 15,
+            fontSize: 14,
             fontWeight: FontWeight.w700,
             color: AppColors.gray900,
           ),

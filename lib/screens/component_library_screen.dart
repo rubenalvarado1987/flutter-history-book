@@ -186,7 +186,7 @@ class _ComponentLibraryScreenState extends State<ComponentLibraryScreen>
 
   Widget _sectionHeader(String title, String description) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -195,7 +195,7 @@ class _ComponentLibraryScreenState extends State<ComponentLibraryScreen>
                   fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.gray900)),
           const SizedBox(height: 4),
           Text(description,
-              style: const TextStyle(fontSize: 13, color: AppColors.gray500)),
+              style: const TextStyle(fontSize: 12, color: AppColors.gray500)),
         ],
       ),
     );
@@ -203,7 +203,7 @@ class _ComponentLibraryScreenState extends State<ComponentLibraryScreen>
 
   Widget _section(String title, String description, Widget child) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 32),
+      padding: const EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -303,7 +303,7 @@ class _ComponentLibraryScreenState extends State<ComponentLibraryScreen>
           avatarColor: Color(0xFFd97706),
           status: 'inactive',
         ),
-      ]),
+      ], oneColumnRatio: 0.82, twoColumnRatio: 0.72),
     );
   }
 
@@ -695,16 +695,38 @@ class _ComponentLibraryScreenState extends State<ComponentLibraryScreen>
   // Helpers
   // ──────────────────────────────────────────────
 
-  Widget _grid(List<Widget> children, {int crossAxisCount = 2}) {
+  Widget _grid(
+    List<Widget> children, {
+    int crossAxisCount = 2,
+    double? oneColumnRatio,
+    double? twoColumnRatio,
+  }) {
     return LayoutBuilder(builder: (context, c) {
-      final cols = c.maxWidth > 700 ? crossAxisCount.clamp(2, 4) : crossAxisCount.clamp(1, 2);
+      final int cols;
+      if (crossAxisCount > 1 && c.maxWidth < 560) {
+        cols = 1;
+      } else if (c.maxWidth > 700) {
+        cols = crossAxisCount.clamp(2, 4);
+      } else {
+        cols = crossAxisCount.clamp(1, 2);
+      }
+
+      final double ratio;
+      if (cols == 1) {
+        ratio = oneColumnRatio ?? (crossAxisCount == 1 ? 1.45 : 1.20);
+      } else if (cols == 2) {
+        ratio = twoColumnRatio ?? (crossAxisCount == 1 ? 1.50 : 1.02);
+      } else {
+        ratio = crossAxisCount == 1 ? 1.60 : 1.0;
+      }
+
       return GridView.count(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: cols,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
-        childAspectRatio: crossAxisCount == 1 ? 1.6 : 1.0,
+        childAspectRatio: ratio,
         children: children,
       );
     });

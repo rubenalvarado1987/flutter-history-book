@@ -50,7 +50,7 @@ class StatsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
@@ -58,7 +58,7 @@ class StatsCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
-            blurRadius: 8,
+            blurRadius: 6,
             offset: const Offset(0, 2),
           ),
         ],
@@ -73,7 +73,7 @@ class StatsCard extends StatelessWidget {
                 child: Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: AppColors.gray500,
                   ),
@@ -81,50 +81,51 @@ class StatsCard extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
                   color: _bgColor,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(icon, size: 16, color: _accentColor),
+                child: Icon(icon, size: 15, color: _accentColor),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Text(
             value,
             style: const TextStyle(
-              fontSize: 28,
+              fontSize: 24,
               fontWeight: FontWeight.w700,
               color: AppColors.gray900,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Row(
             children: [
               Icon(
                 isPositive ? Icons.trending_up : Icons.trending_down,
-                size: 14,
+                size: 13,
                 color: isPositive ? AppColors.success : AppColors.danger,
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 3),
               Text(
                 '${isPositive ? '+' : ''}${changePercent.toStringAsFixed(1)}%',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: isPositive ? AppColors.success : AppColors.danger,
                 ),
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 3),
               const Flexible(
                 child: Text(
-                  'vs mes anterior',
+                  'vs mes ant.',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 11,
                     color: AppColors.gray500,
                   ),
                   overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),

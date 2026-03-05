@@ -72,78 +72,84 @@ class _DataTableWidgetState extends State<DataTableWidget> {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Header
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: const BoxDecoration(
-              color: AppColors.gray50,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-              border: Border(bottom: BorderSide(color: AppColors.gray200)),
-            ),
-            child: Row(
-              children: widget.columns.map((col) {
-                return Expanded(
-                  flex: (col.flex ?? 1).toInt(),
-                  child: GestureDetector(
-                    onTap: col.sortable ? () => _sort(col.id) : null,
-                    child: Row(
-                      children: [
-                        Text(
-                          col.label,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.gray600,
-                          ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minWidth: MediaQuery.of(context).size.width - 32),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Header
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: const BoxDecoration(
+                  color: AppColors.gray50,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                  border: Border(bottom: BorderSide(color: AppColors.gray200)),
+                ),
+                child: Row(
+                  children: widget.columns.map((col) {
+                    return Expanded(
+                      flex: (col.flex ?? 1).toInt(),
+                      child: GestureDetector(
+                        onTap: col.sortable ? () => _sort(col.id) : null,
+                        child: Row(
+                          children: [
+                            Text(
+                              col.label,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.gray600,
+                              ),
+                            ),
+                            if (col.sortable) ...[
+                              const SizedBox(width: 4),
+                              Icon(
+                                _sortColumn == col.id
+                                    ? (_sortAscending
+                                        ? Icons.arrow_upward
+                                        : Icons.arrow_downward)
+                                    : Icons.unfold_more,
+                                size: 12,
+                                color: _sortColumn == col.id
+                                    ? AppColors.primary
+                                    : AppColors.gray400,
+                              ),
+                            ],
+                          ],
                         ),
-                        if (col.sortable) ...[
-                          const SizedBox(width: 4),
-                          Icon(
-                            _sortColumn == col.id
-                                ? (_sortAscending
-                                    ? Icons.arrow_upward
-                                    : Icons.arrow_downward)
-                                : Icons.unfold_more,
-                            size: 12,
-                            color: _sortColumn == col.id
-                                ? AppColors.primary
-                                : AppColors.gray400,
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-          // Rows
-          ..._sortedRows.asMap().entries.map((entry) {
-            final idx = entry.key;
-            final row = entry.value;
-            return Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-              decoration: BoxDecoration(
-                color: idx.isOdd ? AppColors.gray50 : AppColors.white,
-                border: const Border(
-                  bottom: BorderSide(color: AppColors.gray100),
+                      ),
+                    );
+                  }).toList(),
                 ),
               ),
-              child: Row(
-                children: widget.columns.map((col) {
-                  final cellValue = row[col.id];
-                  return Expanded(
-                    flex: (col.flex ?? 1).toInt(),
-                    child: _buildCell(col.id, cellValue),
-                  );
-                }).toList(),
-              ),
-            );
-          }),
-        ],
+              // Rows
+              ..._sortedRows.asMap().entries.map((entry) {
+                final idx = entry.key;
+                final row = entry.value;
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                  decoration: BoxDecoration(
+                    color: idx.isOdd ? AppColors.gray50 : AppColors.white,
+                    border: const Border(
+                      bottom: BorderSide(color: AppColors.gray100),
+                    ),
+                  ),
+                  child: Row(
+                    children: widget.columns.map((col) {
+                      final cellValue = row[col.id];
+                      return Expanded(
+                        flex: (col.flex ?? 1).toInt(),
+                        child: _buildCell(col.id, cellValue),
+                      );
+                    }).toList(),
+                  ),
+                );
+              }),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -180,7 +186,7 @@ class _DataTableWidgetState extends State<DataTableWidget> {
 
     return Text(
       value?.toString() ?? '-',
-      style: const TextStyle(fontSize: 13, color: AppColors.gray700),
+      style: const TextStyle(fontSize: 12, color: AppColors.gray700),
       overflow: TextOverflow.ellipsis,
     );
   }
