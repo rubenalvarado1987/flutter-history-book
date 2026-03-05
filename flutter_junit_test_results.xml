@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite errors="0" failures="0" tests="1" skipped="0" name=".Users.usuario.Repos.flutter_history_book.test.widget" timestamp="2026-03-05T16:50:12">
+    <properties>
+      <property name="platform" value="vm"/>
+    </properties>
+    <testcase classname=".Users.usuario.Repos.flutter_history_book.test.widget" name="HistoryBook app renders main navigation" time="0.396"/>
+  </testsuite>
+</testsuites>
